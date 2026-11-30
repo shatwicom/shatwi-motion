@@ -1,0 +1,13 @@
+# generated per project
+template/index.html
+template/sfx.json
+.hyperframes/
+renders/
+node_modules/
+__pycache__/
+*.pyc
+# never commit secrets
+.env
+*.key
+desktop.ini
+.DS_Store

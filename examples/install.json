@@ -1,0 +1,39 @@
+{
+ "_note": "مثال: فيديو «ثبّته بدقيقة». كل beat = جملة كابشن + مشهد واحد. الشرح الكامل في rules/spec.md",
+ "name": "install-demo",
+ "handle": "",
+ "font": "Alexandria",
+ "palette": {"acc": "#F26A0C"},
+ "pace": 2.2,
+ "music": true,
+ "beats": [
+  {"id": "hook", "cap": false, "say": "سو فيديوهات موشن بالعربي مجاناً",
+   "scene": {"kind": "cover", "t1": "فيديوهات موشن", "t2": "بالعربي مجاناً", "app": "shatwi-motion",
+             "tags": ["خطوات", "كابشن", "موسيقى", "حركة"], "pulse": 3}},
+
+  {"id": "map", "say": "التثبيت سهل | في *ثلاث* *خطوات* بس",
+   "scene": {"kind": "roadmap", "title": "<span class=acc>3 خطوات</span> بس", "labels": ["حمّل", "انسخ", "اطلب"]}},
+
+  {"id": "s1", "step": 1, "say": "أول شي | حمّل *Claude~2* | من الموقع",
+   "scene": {"kind": "window", "url": "claude.com/download", "app": "Claude Code", "btn": "تحميل", "click": 2}},
+
+  {"id": "s2", "step": 2, "theme": "dark", "say": "ثاني شي | الصق له *هذا* *الأمر* | وهو يكمّل الباقي",
+   "scene": {"kind": "terminal", "title": "claude", "welcome": "Welcome to Claude Code",
+             "text": "Install the shatwi-motion skill from GitHub and check my video tools.", "done": 5}},
+
+  {"id": "tools", "theme": "light", "say": "يتأكد من *أدواتك* | ويثبّت الناقص",
+   "scene": {"kind": "chips", "items": ["FFmpeg", "Node.js", "Python", "HyperFrames"], "check": 3}},
+
+  {"id": "s3", "step": 3, "theme": "dark", "say": "ثالث شي | قل له | سو لي *فيديو* عن أي فكرة",
+   "scene": {"kind": "dm", "title": "Claude", "items": [{"sm": "you", "tx": "سو لي فيديو موشن عن 5 نصائح للنوم", "at": 4}], "send": 6}},
+
+  {"id": "time", "say": "ويطلع لك الفيديو | في *دقايق*",
+   "scene": {"kind": "timer", "to": 5, "unit": "دقايق", "at": 3, "note": "بدون مونتاج"}},
+
+  {"id": "free", "theme": "light", "say": "والسكل | *مجاني* | ومفتوح للكل",
+   "scene": {"kind": "hero", "kicker": "والسكل", "word": "مجاني", "at": 1, "fill": 1, "beam": true}},
+
+  {"id": "cta", "theme": "dark", "say": "اكتب *موشن* | وأرسل لك الرابط",
+   "scene": {"kind": "cta", "mode": "comment", "keyword": "موشن", "at": 1, "fill": 1}}
+ ]
+}
