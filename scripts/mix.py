@@ -56,6 +56,13 @@ mix = voice + music * mus_gain + sfx
 mix /= max(1.0, np.abs(mix).max() / 0.95)
 pre = os.path.join(WORK, 'premix.wav')
 wavfile.write(pre, SR, (mix * 32767).astype(np.int16))
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9',
+# two-pass loudnorm: measure, then a linear gain to -14 LUFS (one pass undershoots on voice mixes)
+LN = 'loudnorm=I=-14:TP=-1.5:LRA=20'
+r = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', LN + ':print_format=json', '-f', 'null', '-'],
+                   capture_output=True, text=True, encoding='utf-8', errors='replace')
+m = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
+LN2 = (f"{LN}:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+       f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pre, '-af', LN2,
                 '-ar', '48000', '-ac', '2', os.path.join(WORK, 'mix.wav')], check=True)
 print('mix ✓', ev['dur'], 's', '(with voice)' if has_voice else '(music + SFX)')

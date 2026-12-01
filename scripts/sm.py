@@ -5,6 +5,7 @@
   python sm.py build <folder>             spec.json → index.html (سريع، بدون رندر)
   python sm.py check <folder>             build + فحص HyperFrames + لقطات للمراجعة
   python sm.py render <folder>            build + check + render + موسيقى + ميكس + دمج + فحص جودة
+  python sm.py remix <folder>             يعيد الصوت والموسيقى والدمج بس (بدون رندر الصورة)
   python sm.py fonts <folder>             لقطة لنفس المشهد بالخطين عشان تختار
 
 المخرجات: <folder>/out/<اسم>.mp4 + <اسم>-cover.jpg
@@ -60,15 +61,17 @@ def cmd_check(p):
     print('✅ الفحص تمام. للقطات: npx --yes ' + HF_VER + ' snapshot (داخل hf/)')
 
 
-def cmd_render(p):
+def cmd_render(p, remix=False):
     cmd_build(p)
     spec = json.load(open(p / 'hf' / 'spec.json', encoding='utf8'))
     name = spec.get('name') or p.name
     work, out = p / 'work', p / 'out'
     work.mkdir(exist_ok=True); out.mkdir(exist_ok=True)
     silent = work / 'video.mp4'
-    print('… الرندر (أول مرة ياخذ وقت لأنه ينزّل كروم)')
-    run([NPX, '--yes', HF_VER, 'render', '-o', str(silent), '--quality', 'delivery', '--quiet'], cwd=p / 'hf')
+    if remix and not silent.exists(): die('ما فيه رندر سابق. شغّل render أول.')
+    if not remix:
+        print('… الرندر (أول مرة ياخذ وقت لأنه ينزّل كروم)')
+        run([NPX, '--yes', HF_VER, 'render', '-o', str(silent), '--quality', 'delivery', '--quiet'], cwd=p / 'hf')
     dur = json.load(open(p / 'hf' / 'sfx.json', encoding='utf8'))['dur']
     if spec.get('music', True):
         run([PY, str(ROOT / 'scripts' / 'music.py'), str(dur), str(work / 'music.wav'), str(spec.get('music_seed', 7))], quiet=True)
@@ -109,5 +112,6 @@ if __name__ == '__main__':
     elif c == 'build': cmd_build(proj(target)); print('✅ build')
     elif c == 'check': cmd_check(proj(target))
     elif c == 'render': cmd_render(proj(target))
+    elif c == 'remix': cmd_render(proj(target), remix=True)
     elif c == 'fonts': cmd_fonts(proj(target))
     else: print(__doc__)
