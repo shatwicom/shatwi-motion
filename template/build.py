@@ -307,9 +307,10 @@ def k_timer(sid, a, b, p, W, dark):
     pulse(f'#{sid}-r', ts + dd, 1.06)
     if p.get('note'): pop(f'#{sid}-no', ts + .2, .3)
     S(ts, 'tick.wav', -20); S(ts + dd, 'ding.wav', -18)
+    nd = len(str(N)); tm_fs = f' style="font-size:{190 if nd <= 3 else 140 if nd == 4 else 110}px;top:{700 if nd <= 3 else 725 if nd == 4 else 745}px"' if nd > 3 else ''
     return f'''<div class="stg"><div id="{sid}-r" style="position:absolute;inset:0"><svg id="tm-svg" viewBox="0 0 500 500"><circle cx="250" cy="250" r="200" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="22"/>
 <circle id="{sid}-arc" cx="250" cy="250" r="200" fill="none" stroke="#F26A0C" stroke-width="22" stroke-linecap="round" transform="rotate(-90 250 250)" style="filter:drop-shadow(0 0 18px #FF7A20)"/></svg>
-<div id="tm-n"><span id="{sid}-n">0</span></div><div id="tm-u">{E(p.get("unit", "دقيقة"))}</div></div>
+<div id="tm-n"{tm_fs}><span id="{sid}-n">0</span></div><div id="tm-u">{E(p.get("unit", "دقيقة"))}</div></div>
 {f'<div id="{sid}-no"><div id="tm-note">{p["note"]}</div></div>' if p.get("note") else ""}</div>'''
 
 def k_dm(sid, a, b, p, W, dark):
